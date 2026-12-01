@@ -174,6 +174,25 @@ def paid(web3, sender, latch, token, invoice, operator):
             "transaction_hash": receipt.transactionHash.to_0x_hex(), "three_way_audit": True}
 
 
+def checkpoint(path, result):
+    """Atomically persist demo progress so an interrupted batch is recoverable."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(result, indent=2) + "\n")
+    tmp.replace(path)
+
+
+def find_payment(latch, invoice):
+    """Recover a payment record from chain after an interrupted run."""
+    logs = latch.events.InvoicePaid().get_logs(from_block=0, argument_filters={"invoiceId": invoice})
+    if not logs:
+        return None
+    args = logs[-1]["args"]
+    return {"invoice_id": Web3.to_hex(invoice), "beneficiary": args["beneficiary"], "amount": args["amount"],
+            "transaction_hash": logs[-1]["transactionHash"].to_0x_hex(), "recovered_from_event": True}
+
+
 def demo(args, web3, owner, sender):
     operator = read_key(args.operator_key_file)
     if operator.address == owner.address:
@@ -186,92 +205,206 @@ def demo(args, web3, owner, sender):
         raise ValueError("latch uses unexpected token")
     token = web3.eth.contract(address=TOKEN, abi=TOKEN_ABI)
     now = web3.eth.get_block("latest").timestamp
+    state_path = Path(args.state)
+
+    def mark(result, stage):
+        if stage not in result["stages"]:
+            result["stages"].append(stage)
+            checkpoint(state_path, result)
+
     if args.command == "demo-start":
-        if args.amount_raw <= 0 or not args.beneficiary or not args.new_beneficiary:
-            raise ValueError("positive --amount-raw and two explicit beneficiaries required")
-        old = Web3.to_checksum_address(args.beneficiary)
-        new = Web3.to_checksum_address(args.new_beneficiary)
-        if old == new or int(old, 16) == 0 or int(new, 16) == 0:
-            raise ValueError("beneficiaries must be distinct nonzero addresses")
-        needed = args.amount_raw * 2
-        if token.functions.balanceOf(owner.address).call() < needed:
-            raise ValueError("owner needs at least two demo amounts of official tUSD8")
-        if not web3.eth.get_balance(operator.address):
-            raise ValueError("operator needs separately funded native gas")
-        if args.state.exists():
-            raise ValueError("state file exists; use a fresh path or demo-finish")
-        prefix = uuid.uuid4().hex
-        sid = Web3.keccak(text="PayeeLatch demo supplier " + prefix)
-        ids = {name: Web3.keccak(text=prefix + name).to_0x_hex() for name in ["good", "cap", "revoked", "stale", "fresh"]}
-        # transfer output deliberately has no ABI return: supports bool/no-return ERC20s.
-        before = token.functions.balanceOf(latch.address).call()
-        owner_before = token.functions.balanceOf(owner.address).call()
-        sender.send(token.functions.transfer(latch.address, needed), owner)
-        if token.functions.balanceOf(latch.address).call() - before != needed or owner_before - token.functions.balanceOf(owner.address).call() != needed:
-            raise ValueError("funding delta mismatch")
-        sender.send(latch.functions.registerSupplier(sid, old), owner)
-        if latch.functions.suppliers(sid).call()[:2] != [old, 1]:
-            raise ValueError("supplier registration readback failed")
+        if state_path.exists():
+            result = json.loads(state_path.read_text())
+            if result.get("status") != "in-progress-demo-start":
+                raise ValueError("state file exists; use a fresh path or demo-finish")
+            if (result.get("chain_id") != CHAIN_ID or result.get("latch") != latch.address
+                    or result.get("owner") != owner.address or result.get("operator") != operator.address):
+                raise ValueError("existing state does not match target/account")
+            sid = Web3.to_bytes(hexstr=result["supplier_id"])
+            ids = result["invoice_ids"]
+            old = Web3.to_checksum_address(result["beneficiary"])
+            new = Web3.to_checksum_address(result["new_beneficiary"])
+            needed = result["amount_raw"] * 2
+            now = web3.eth.get_block("latest").timestamp
+        else:
+            if args.amount_raw <= 0 or not args.beneficiary or not args.new_beneficiary:
+                raise ValueError("positive --amount-raw and two explicit beneficiaries required")
+            old = Web3.to_checksum_address(args.beneficiary)
+            new = Web3.to_checksum_address(args.new_beneficiary)
+            if old == new or int(old, 16) == 0 or int(new, 16) == 0:
+                raise ValueError("beneficiaries must be distinct nonzero addresses")
+            needed = args.amount_raw * 2
+            if token.functions.balanceOf(owner.address).call() < needed:
+                raise ValueError("owner needs at least two demo amounts of official tUSD8")
+            if not web3.eth.get_balance(operator.address):
+                raise ValueError("operator needs separately funded native gas")
+            prefix = uuid.uuid4().hex
+            sid = Web3.keccak(text="PayeeLatch demo supplier " + prefix)
+            ids = {name: Web3.keccak(text=prefix + name).to_0x_hex() for name in ["good", "cap", "revoked", "stale", "fresh"]}
+            result = {"mode": "live-testnet", "chain_id": CHAIN_ID, "status": "in-progress-demo-start",
+                      "latch": latch.address, "owner": owner.address, "operator": operator.address,
+                      "supplier_id": sid.to_0x_hex(), "invoice_ids": ids, "amount_raw": args.amount_raw,
+                      "beneficiary": old, "new_beneficiary": new, "stages": [], "payments": [],
+                      "transactions": [], "rejections": []}
+            checkpoint(state_path, result)
+
+        # Stage 1: fund the latch once. Never re-fund on resume: earlier payments
+        # legitimately lower the balance, so a deficit check would double-fund.
+        if "fund" not in result["stages"]:
+            balance = token.functions.balanceOf(latch.address).call()
+            if balance < needed:
+                missing = needed - balance
+                sender.send(token.functions.transfer(latch.address, missing), owner)
+                if token.functions.balanceOf(latch.address).call() - balance != missing:
+                    raise ValueError("funding delta mismatch")
+            result["funded_raw"] = needed
+            mark(result, "fund")
+
+        # Stage 2: register supplier once.
+        supplier = latch.functions.suppliers(sid).call()
+        if supplier[1] == 0:
+            sender.send(latch.functions.registerSupplier(sid, old), owner)
+            supplier = latch.functions.suppliers(sid).call()
+            if supplier[:2] != [old, 1]:
+                raise ValueError("supplier registration readback failed")
+        elif supplier[0] != old:
+            raise ValueError("supplier already registered with another beneficiary")
+        result["supplier_epoch"] = supplier[1]
+        mark(result, "register")
+
+        # Stage 3: approve invoices once each.
         for name in ["good", "cap", "revoked", "stale"]:
             amount = args.amount_raw * (2 if name == "cap" else 1)
             invoice = Web3.to_bytes(hexstr=ids[name])
-            doc = Web3.keccak(text=prefix+"doc"+name)
-            sender.send(latch.functions.approveInvoice(invoice, sid, amount, now + 7*86400, doc), owner)
-            state = latch.functions.invoices(invoice).call()
-            if state != [sid, old, 1, amount, now + 7*86400, doc, False, False]:
+            if latch.functions.invoices(invoice).call()[0] != b"\x00" * 32:
+                continue
+            doc = Web3.keccak(text="doc" + name)
+            expiry = now + 7 * 86400
+            sender.send(latch.functions.approveInvoice(invoice, sid, amount, expiry, doc), owner)
+            if latch.functions.invoices(invoice).call() != [sid, old, supplier[1], amount, expiry, doc, False, False]:
                 raise ValueError("invoice approval readback failed")
-        sender.send(latch.functions.setSession(operator.address, args.amount_raw * 2, now + 86400), owner)
+        mark(result, "approve")
+
+        # Stage 4: grant the capped session.
         grant = latch.functions.sessions(operator.address).call()
-        if grant[0] != args.amount_raw * 2 or grant[1] != 0 or not grant[4]:
-            raise ValueError("session grant readback failed")
-        payment = paid(web3, sender, latch, token, ids["good"], operator)
-        rejected_call(latch.functions.payInvoice(Web3.to_bytes(hexstr=ids["good"])), operator)
+        if not grant[4] or grant[2] <= now:
+            sender.send(latch.functions.setSession(operator.address, args.amount_raw * 2, now + 86400), owner)
+            grant = latch.functions.sessions(operator.address).call()
+            if grant[0] != args.amount_raw * 2 or grant[1] != 0 or not grant[4]:
+                raise ValueError("session grant readback failed")
+        mark(result, "session")
+
+        # Stage 5: pay the good invoice once.
+        good = Web3.to_bytes(hexstr=ids["good"])
+        if not latch.functions.invoices(good).call()[6]:
+            result["payments"].append(paid(web3, sender, latch, token, ids["good"], operator))
+            mark(result, "paid")
+        elif not result["payments"]:
+            recovered = find_payment(latch, good)
+            if not recovered:
+                raise ValueError("good invoice is paid but no InvoicePaid event was found")
+            result["payments"].append(recovered)
+
+        # Stage 6: read-only rejection proofs.
+        rejected_call(latch.functions.payInvoice(good), operator)
         rejected_call(latch.functions.payInvoice(Web3.to_bytes(hexstr=ids["cap"])), operator)
-        sender.send(latch.functions.revokeSession(operator.address), owner)
+        mark(result, "duplicate-cap-rejections")
+
+        # Stage 7: revoke before the replayed invoice.
         if latch.functions.sessions(operator.address).call()[4]:
-            raise ValueError("session revoke readback failed")
+            sender.send(latch.functions.revokeSession(operator.address), owner)
+            if latch.functions.sessions(operator.address).call()[4]:
+                raise ValueError("session revoke readback failed")
         rejected_call(latch.functions.payInvoice(Web3.to_bytes(hexstr=ids["revoked"])), operator)
-        sender.send(latch.functions.scheduleBeneficiary(sid, new), owner)
+        for name in ["revoked"]:
+            if name not in result["rejections"]:
+                result["rejections"].append(name)
+        for name in ["duplicate", "cap"]:
+            if name not in result["rejections"]:
+                result["rejections"].append(name)
+        mark(result, "revoke")
+
+        # Stage 8: schedule rotation.
         supplier = latch.functions.suppliers(sid).call()
-        if supplier[2] != new or supplier[3] <= now:
-            raise ValueError("rotation schedule readback failed")
-        result = {"mode": "live-testnet", "chain_id": CHAIN_ID, "status": "rotation-pending-not-complete",
-                  "latch": latch.address, "operator": operator.address, "supplier_id": sid.to_0x_hex(),
-                  "invoice_ids": ids, "amount_raw": args.amount_raw, "new_beneficiary": new,
-                  "activate_after": supplier[3], "payments": [payment], "transactions": sender.receipts,
-                  "rejections": ["duplicate", "cap", "revoked"]}
+        if supplier[2] == "0x0000000000000000000000000000000000000000" and supplier[3] == 0:
+            sender.send(latch.functions.scheduleBeneficiary(sid, new), owner)
+            supplier = latch.functions.suppliers(sid).call()
+            if supplier[2] != new or supplier[3] <= now:
+                raise ValueError("rotation schedule readback failed")
+        elif supplier[2] != new:
+            raise ValueError("supplier has a different pending beneficiary")
+        result.update({"status": "rotation-pending-not-complete", "activate_after": supplier[3],
+                       "transactions": sender.receipts})
     else:
-        result = json.loads(args.state.read_text())
+        result = json.loads(state_path.read_text())
         if result["chain_id"] != CHAIN_ID or result["latch"] != latch.address or result["operator"] != operator.address:
             raise ValueError("demo state does not match target/account")
-        if result["status"] != "rotation-pending-not-complete":
+        if result["status"] not in ("rotation-pending-not-complete", "in-progress-demo-finish"):
             raise ValueError("demo is not awaiting rotation")
         sid = Web3.to_bytes(hexstr=result["supplier_id"])
+        new = result["new_beneficiary"]
+        result.setdefault("stages", [])
+        result["status"] = "in-progress-demo-finish"
+        checkpoint(state_path, result)
+
+        # Stage 1: activate rotation, tolerating a permissionless early activation.
         supplier = latch.functions.suppliers(sid).call()
-        if supplier[2] != result["new_beneficiary"] or not supplier[3] or now < supplier[3]:
-            raise ValueError("rotation is missing or cooling-off not elapsed; no time travel on testnet")
-        sender.send(latch.functions.activateBeneficiary(sid), owner)
-        if latch.functions.suppliers(sid).call()[0] != result["new_beneficiary"]:
-            raise ValueError("rotation readback failed")
-        sender.send(latch.functions.setSession(operator.address, result["amount_raw"]*2, now + 86400), owner)
+        expected_epoch = int(result.get("supplier_epoch", 1)) + 1
+        already_active = (supplier[0] == new and supplier[1] == expected_epoch
+                          and supplier[2] == "0x0000000000000000000000000000000000000000")
+        if not already_active:
+            if supplier[2] != new or not supplier[3]:
+                raise ValueError("rotation is missing or already replaced")
+            if now < supplier[3]:
+                raise ValueError("cooling-off not elapsed; no time travel on testnet")
+            sender.send(latch.functions.activateBeneficiary(sid), owner)
+            supplier = latch.functions.suppliers(sid).call()
+            if supplier[0] != new:
+                raise ValueError("rotation readback failed")
+        mark(result, "activate")
+
+        # Stage 2: renew session.
         grant = latch.functions.sessions(operator.address).call()
-        if grant[0] != result["amount_raw"]*2 or grant[1] != 0 or not grant[4]:
-            raise ValueError("renewed session readback failed")
+        if not grant[4]:
+            sender.send(latch.functions.setSession(operator.address, result["amount_raw"] * 2, now + 86400), owner)
+            grant = latch.functions.sessions(operator.address).call()
+            if grant[0] != result["amount_raw"] * 2 or grant[1] != 0 or not grant[4]:
+                raise ValueError("renewed session readback failed")
+        mark(result, "renew-session")
+
+        # Stage 3: stale invoice must fail closed.
         rejected_call(latch.functions.payInvoice(Web3.to_bytes(hexstr=result["invoice_ids"]["stale"])), operator)
+        if "stale-beneficiary-invoice" not in result["rejections"]:
+            result["rejections"].append("stale-beneficiary-invoice")
+        mark(result, "stale-rejection")
+
+        # Stage 4: fresh invoice and payment.
         fresh = Web3.to_bytes(hexstr=result["invoice_ids"]["fresh"])
-        doc = Web3.keccak(text="post-rotation document")
-        sender.send(latch.functions.approveInvoice(fresh, sid, result["amount_raw"], now + 86400, doc), owner)
-        state = latch.functions.invoices(fresh).call()
-        if state[0] != sid or state[1] != result["new_beneficiary"] or state[3] != result["amount_raw"] or state[5] != doc:
-            raise ValueError("fresh invoice readback failed")
-        result["payments"].append(paid(web3, sender, latch, token, fresh, operator))
-        sender.send(latch.functions.revokeSession(operator.address), owner)
+        if latch.functions.invoices(fresh).call()[0] == b"\x00" * 32:
+            doc = Web3.keccak(text="post-rotation document")
+            sender.send(latch.functions.approveInvoice(fresh, sid, result["amount_raw"], now + 86400, doc), owner)
+            state = latch.functions.invoices(fresh).call()
+            if state[0] != sid or state[1] != new or state[3] != result["amount_raw"] or state[5] != doc:
+                raise ValueError("fresh invoice readback failed")
+        mark(result, "fresh-invoice")
+        if not latch.functions.invoices(fresh).call()[6]:
+            if len(result["payments"]) < 2:
+                result["payments"].append(paid(web3, sender, latch, token, fresh, operator))
+        elif len(result["payments"]) < 2:
+            recovered = find_payment(latch, fresh)
+            if not recovered:
+                raise ValueError("fresh invoice is paid but no InvoicePaid event was found")
+            result["payments"].append(recovered)
+
+        # Stage 5: leave no live operator authority behind.
         if latch.functions.sessions(operator.address).call()[4]:
-            raise ValueError("final session revoke readback failed")
-        result["transactions"].extend(sender.receipts)
-        result["rejections"].append("stale-beneficiary-invoice")
+            sender.send(latch.functions.revokeSession(operator.address), owner)
+            if latch.functions.sessions(operator.address).call()[4]:
+                raise ValueError("final session revoke readback failed")
+        result["transactions"] = sorted(set(result.get("transactions", [])) | set(sender.receipts))
         result["status"] = "completed"
-    write_json(args.state, result)
+        mark(result, "completed")
+    checkpoint(state_path, result)
     return result
 
 

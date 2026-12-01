@@ -273,6 +273,7 @@ class Driver:
         self.report["no_return_payment_tx"] = receipt.transactionHash.to_0x_hex()
         self.log("NO-RETURN ERC20: event=invoice ledger=session spent=token balance delta 7000000")
         self.exercise_network_demo()
+        self.exercise_demo_resilience()
 
     def exercise_network_demo(self):
         """Run both actual opt-in demo phases on our own Anvil, never testnet."""
@@ -317,6 +318,73 @@ class Driver:
         finally:
             aevum.TOKEN = token_address
             aevum.read_key = original_read_key
+
+    def exercise_demo_resilience(self):
+        """Prove the demo helpers survive a third-party activation and a mid-run crash."""
+        import aevum
+        self.report["stage"] = "demo-resilience-local"
+        sender = aevum.Sender(self.w3, 10_000_000_000)
+        abi, bytecode = artifact(ARTIFACT)
+        token_address, original_read_key = aevum.TOKEN, aevum.read_key
+        aevum.TOKEN = self.token.address  # test-only dependency injection, restored below
+        aevum.read_key = lambda path: self.operator  # keep E2E keys in process only
+        try:
+            self._resilience_drills(aevum, sender, abi, bytecode)
+        finally:
+            aevum.TOKEN = token_address
+            aevum.read_key = original_read_key
+
+    def _resilience_drills(self, aevum, sender, abi, bytecode):
+        def fresh_latch():
+            self.send(self.token.functions.mint(self.owner.address, 2_000000))
+            receipt = sender.send(
+                self.w3.eth.contract(abi=abi, bytecode=bytecode).constructor(self.token.address, 30), self.owner)
+            assert self.w3.eth.get_code(receipt.contractAddress)
+            return receipt.contractAddress, Path(tempfile.mkdtemp(dir=FIXTURE / "cache"))
+
+        # Drill 1: an outsider activates the pending rotation before demo-finish runs.
+        latch_addr, directory = fresh_latch()
+        args = argparse.Namespace(operator_key_file=directory / "k", latch=latch_addr, command="demo-start",
+            amount_raw=1_000000, beneficiary=self.old.address, new_beneficiary=self.new.address,
+            state=directory / "state.json")
+        started = aevum.demo(args, self.w3, self.owner, sender)
+        assert started["status"] == "rotation-pending-not-complete"
+        self.rpc("evm_increaseTime", [31]); self.rpc("evm_mine", [])
+        sid = Web3.to_bytes(hexstr=started["supplier_id"])
+        latch = self.w3.eth.contract(address=latch_addr, abi=abi)
+        self.send(latch.functions.activateBeneficiary(sid), account=self.outsider)
+        assert latch.functions.suppliers(sid).call()[0] == Web3.to_checksum_address(self.new.address)
+        assert not latch.functions.suppliers(sid).call()[2].strip("0x")
+        args.command = "demo-finish"
+        finished = aevum.demo(args, self.w3, self.owner, aevum.Sender(self.w3, 10_000_000_000))
+        assert finished["status"] == "completed" and len(finished["payments"]) == 2
+        self.report["outsider_activation_tolerated"] = True
+        self.log("RESILIENCE: permissionless third-party activation did not block demo-finish")
+
+        # Drill 2: crash after payment, before the state file recorded it.
+        latch_addr2, directory2 = fresh_latch()
+        args2 = argparse.Namespace(operator_key_file=directory2 / "k", latch=latch_addr2, command="demo-start",
+            amount_raw=1_000000, beneficiary=self.old.address, new_beneficiary=self.new.address,
+            state=directory2 / "state.json")
+        first = aevum.demo(args2, self.w3, self.owner, sender)
+        assert first["status"] == "rotation-pending-not-complete" and len(first["payments"]) == 1
+        latch2 = self.w3.eth.contract(address=latch_addr2, abi=abi)
+        paid_invoice = Web3.to_bytes(hexstr=first["invoice_ids"]["good"])
+        sid2 = Web3.to_bytes(hexstr=first["supplier_id"])
+        beneficiary_balance = self.token.functions.balanceOf(self.old.address).call()
+        epoch_before = latch2.functions.suppliers(sid2).call()[1]
+        crashed = dict(first, status="in-progress-demo-start", payments=[],
+                      stages=["fund", "register", "approve", "session"])
+        args2.state.write_text(json.dumps(crashed, indent=2) + "\n")
+        resumed = aevum.demo(args2, self.w3, self.owner, aevum.Sender(self.w3, 10_000_000_000))
+        assert resumed["status"] == "rotation-pending-not-complete"
+        assert len(resumed["payments"]) == 1 and resumed["payments"][0]["recovered_from_event"]
+        assert Web3.to_checksum_address(resumed["payments"][0]["beneficiary"]) == self.old.address
+        assert self.token.functions.balanceOf(self.old.address).call() == beneficiary_balance, "resume double-paid"
+        assert latch2.functions.suppliers(sid2).call()[1] == epoch_before
+        assert latch2.functions.invoices(paid_invoice).call()[6]
+        self.report["crash_recovery_verified"] = True
+        self.log("RESILIENCE: crashed demo-start resumed without duplicate payment or re-registration")
 
 
 def main():

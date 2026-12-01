@@ -79,8 +79,14 @@ is 5 gwei (`--max-gas-price-wei`). The helper never deploys a mock token to test
 Owner needs official tUSD8 for two payments; operator needs its own testnet gas.
 These commands intentionally move tokens to the beneficiaries you specify. Choose
 addresses you control and a small raw amount (e.g. `10000` = 0.01 six-decimal token).
-A live demo is stateful and not automatically resumable after an interrupted batch;
-inspect recorded onchain transactions before retrying. Do not rerun blindly.
+A live demo is stateful but resumable: every stage is recorded atomically in the
+`--state` file after it completes, and rerunning the same command re-derives any
+missing payment from the on-chain `InvoicePaid` event instead of paying twice.
+If a run dies after broadcasting but before it could write the state file, rerun
+the same command: the payment is recovered from logs, the funding stage is skipped
+(never topped up again), and the supplier epoch is re-checked. `demo-finish` also
+tolerates anyone else activating the timelocked rotation first, as long as the
+delay has elapsed.
 
 ```sh
 python script/aevum.py demo-start --broadcast --chain-id 44005 \

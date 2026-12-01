@@ -24,6 +24,8 @@ export const PAYEELATCH_ABI = [
   'error UnknownSupplier()',
   'error UnchangedBeneficiary()',
   'error TimestampOverflow()',
+  'error EpochOverflow()',
+  'error GenerationOverflow()',
   'error InvalidToken()',
   'error NoPendingBeneficiary()',
   'error RotationNotReady()',

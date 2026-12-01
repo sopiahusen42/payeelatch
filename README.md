@@ -45,6 +45,7 @@ The current local proof is real and reproducible:
 
 - Solidity: **131 unit/security tests passed**, plus **4 fuzz properties × 256 runs** and **4 stateful invariants × 128 runs / 4,096 calls**; zero failures.
 - Local E2E: **2 successful payments**, 15 mined rejection cases, exact three-way token/event/ledger reconciliation, and no-return ERC-20 compatibility. The run uses a fresh loopback Anvil and random local accounts only; its addresses and hashes are not live evidence.
+- Resilience drills: a third party activating the timelocked rotation no longer breaks `demo-finish`, and a crash between "payment mined" and "state written" resumes by recovering the payment from the `InvoicePaid` event with **no duplicate payment and no re-registration** (both asserted against live chain state, not just read from source).
 - Dashboard: **15 browser/core tests passed**, axe WCAG checks passed at desktop/mobile sizes, and no horizontal overflow at 320/375/390/768 px.
 - Live Aevum deployment: **not claimed yet**. The official faucet has a human-managed mainnet-balance and bot-check gate; no bypass or external broadcast has been attempted.
 
