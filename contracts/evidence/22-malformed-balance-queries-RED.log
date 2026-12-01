@@ -1,0 +1,24 @@
+Compiling 1 files with Solc 0.8.30
+Solc 0.8.30 finished in 11.30s
+Compiler run successful!
+
+Ran 4 tests for test/PayeeLatch.t.sol:PayeeLatchTest
+[FAIL: call reverted as expected, but without data] testTokenEmptyBalanceQueryFailsClosed() (gas: 2393008)
+[FAIL: Error != expected error: InsufficientBalance() != custom error 0xa8b0ccad] testTokenOversizedBalanceQueryFailsClosed() (gas: 2391537)
+[FAIL: Error != expected error: bad balance != custom error 0xa8b0ccad] testTokenRevertingBalanceQueryFailsClosed() (gas: 2392463)
+[FAIL: call reverted as expected, but without data] testTokenShortBalanceQueryFailsClosed() (gas: 2392319)
+Suite result: FAILED. 0 passed; 4 failed; 0 skipped; finished in 6.59ms (4.65ms CPU time)
+
+Ran 1 test suite in 13.64ms (6.59ms CPU time): 0 tests passed, 4 failed, 0 skipped (4 total tests)
+
+Failing tests:
+Encountered 4 failing tests in test/PayeeLatch.t.sol:PayeeLatchTest
+[FAIL: call reverted as expected, but without data] testTokenEmptyBalanceQueryFailsClosed() (gas: 2393008)
+[FAIL: Error != expected error: InsufficientBalance() != custom error 0xa8b0ccad] testTokenOversizedBalanceQueryFailsClosed() (gas: 2391537)
+[FAIL: Error != expected error: bad balance != custom error 0xa8b0ccad] testTokenRevertingBalanceQueryFailsClosed() (gas: 2392463)
+[FAIL: call reverted as expected, but without data] testTokenShortBalanceQueryFailsClosed() (gas: 2392319)
+
+Encountered a total of 4 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 4 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

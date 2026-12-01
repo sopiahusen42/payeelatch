@@ -1,0 +1,12 @@
+test_accepts_only_private_gitignored_random_key (test_harness.SafetyTests.test_accepts_only_private_gitignored_random_key) ... ok
+test_local_chain_proof (test_harness.SafetyTests.test_local_chain_proof) ... ok
+test_private_keys_must_be_gitignored_and_private (test_harness.SafetyTests.test_private_keys_must_be_gitignored_and_private) ... ok
+test_sigterm_stops_own_anvil (test_harness.SafetyTests.test_sigterm_stops_own_anvil) ... ok
+test_write_cli_rejects_without_broadcast_before_key_read (test_harness.SafetyTests.test_write_cli_rejects_without_broadcast_before_key_read) ... ok
+test_writes_require_explicit_broadcast_and_chain_pin (test_harness.SafetyTests.test_writes_require_explicit_broadcast_and_chain_pin) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 8.911s
+
+OK
+EXIT=0

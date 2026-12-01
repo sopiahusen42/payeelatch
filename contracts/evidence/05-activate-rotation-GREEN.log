@@ -1,0 +1,30 @@
+Compiling 2 files with Solc 0.8.30
+Solc 0.8.30 finished in 3.11s
+Compiler run successful!
+
+Ran 22 tests for test/PayeeLatch.t.sol:PayeeLatchTest
+[PASS] testActivationCannotRepeat() (gas: 604883)
+[PASS] testActivationOneSecondEarlyFails() (gas: 574649)
+[PASS] testActivationPermissionlessAtExactDeadlineClearsPending() (gas: 586293)
+[PASS] testActivationRejectsUnknownSupplier() (gas: 473110)
+[PASS] testActivationReplacementCannotReuseOldDeadline() (gas: 607247)
+[PASS] testActivationRequiresPending() (gas: 524551)
+[PASS] testActivationSupportsExplicitZeroDelay() (gas: 582353)
+[PASS] testConstructorPinsImmutableConfiguration() (gas: 457475)
+[PASS] testConstructorRejectsNonContractToken() (gas: 119734)
+[PASS] testConstructorRejectsZeroToken() (gas: 116650)
+[PASS] testRegistrationCannotOverwriteIdentity() (gas: 528691)
+[PASS] testRegistrationCapturesEpochOneAndEmits() (gas: 506015)
+[PASS] testRegistrationOwnerOnly() (gas: 472257)
+[PASS] testRegistrationRejectsZeroBeneficiary() (gas: 471109)
+[PASS] testRegistrationRejectsZeroId() (gas: 470786)
+[PASS] testScheduleOwnerOnly() (gas: 521580)
+[PASS] testScheduleRecordsDeadlineAndEmits() (gas: 554971)
+[PASS] testScheduleRejectsCurrentBeneficiary() (gas: 523437)
+[PASS] testScheduleRejectsMissingSupplier() (gas: 473756)
+[PASS] testScheduleRejectsTimestampTruncation() (gas: 523846)
+[PASS] testScheduleRejectsZeroBeneficiary() (gas: 523178)
+[PASS] testScheduleReplacementRestartsFullDelay() (gas: 584461)
+Suite result: ok. 22 passed; 0 failed; 0 skipped; finished in 2.64ms (4.78ms CPU time)
+
+Ran 1 test suite in 8.97ms (2.64ms CPU time): 22 tests passed, 0 failed, 0 skipped (22 total tests)

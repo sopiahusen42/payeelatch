@@ -1,0 +1,36 @@
+Compiling 1 files with Solc 0.8.30
+Solc 0.8.30 finished in 11.69s
+Compiler run successful!
+
+Ran 10 tests for test/PayeeLatch.t.sol:PayeeLatchTest
+[FAIL: call reverted as expected, but without data] testWithdrawOwnerOnly() (gas: 1533194)
+[FAIL: EvmError: Revert] testWithdrawReentrancyCannotPayInvoice() (gas: 2351750)
+[FAIL: call reverted as expected, but without data] testWithdrawRejectsFalseAndRollsBack() (gas: 2185983)
+[FAIL: call reverted as expected, but without data] testWithdrawRejectsFeeAndRollsBack() (gas: 2186154)
+[FAIL: call reverted as expected, but without data] testWithdrawRejectsInsufficientBalance() (gas: 1531967)
+[FAIL: call reverted as expected, but without data] testWithdrawRejectsSelfRecipient() (gas: 1532743)
+[FAIL: call reverted as expected, but without data] testWithdrawRejectsZeroAmount() (gas: 1530909)
+[FAIL: call reverted as expected, but without data] testWithdrawRejectsZeroRecipient() (gas: 1532063)
+[FAIL: EvmError: Revert] testWithdrawReturnsExactFullHeldBalanceAndEmits() (gas: 1532084)
+[FAIL: EvmError: Revert] testWithdrawSupportsNoReturnToken() (gas: 2184651)
+Suite result: FAILED. 0 passed; 10 failed; 0 skipped; finished in 4.19ms (4.56ms CPU time)
+
+Ran 1 test suite in 13.83ms (4.19ms CPU time): 0 tests passed, 10 failed, 0 skipped (10 total tests)
+
+Failing tests:
+Encountered 10 failing tests in test/PayeeLatch.t.sol:PayeeLatchTest
+[FAIL: call reverted as expected, but without data] testWithdrawOwnerOnly() (gas: 1533194)
+[FAIL: EvmError: Revert] testWithdrawReentrancyCannotPayInvoice() (gas: 2351750)
+[FAIL: call reverted as expected, but without data] testWithdrawRejectsFalseAndRollsBack() (gas: 2185983)
+[FAIL: call reverted as expected, but without data] testWithdrawRejectsFeeAndRollsBack() (gas: 2186154)
+[FAIL: call reverted as expected, but without data] testWithdrawRejectsInsufficientBalance() (gas: 1531967)
+[FAIL: call reverted as expected, but without data] testWithdrawRejectsSelfRecipient() (gas: 1532743)
+[FAIL: call reverted as expected, but without data] testWithdrawRejectsZeroAmount() (gas: 1530909)
+[FAIL: call reverted as expected, but without data] testWithdrawRejectsZeroRecipient() (gas: 1532063)
+[FAIL: EvmError: Revert] testWithdrawReturnsExactFullHeldBalanceAndEmits() (gas: 1532084)
+[FAIL: EvmError: Revert] testWithdrawSupportsNoReturnToken() (gas: 2184651)
+
+Encountered a total of 10 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 10 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

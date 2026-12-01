@@ -1,0 +1,37 @@
+{
+  "mode": "local-anvil-only",
+  "chain_id": 44005,
+  "status": "failed",
+  "steps": [
+    "LOCAL ONLY chain=44005 token=0x89D5D29017366Ed4165e615FBf51e8250D2Aa894 latch=0x54e25b0A8b6C5B28D0A5bddD00632e9132FA433a"
+  ],
+  "payments": 0,
+  "rejections": 0,
+  "three_way_audit": false,
+  "anvil_stopped": true,
+  "contract_artifact_keccak256": "0x428fcd1dd789c0045cf338e46a5f3629d09e132bb76a0b0821bf0a203ecf265c",
+  "compiler": {
+    "version": "0.8.30+commit.73712a01"
+  },
+  "deployments": [
+    {
+      "artifact": "script/fixtures/out/HarnessToken.sol/HarnessToken.json",
+      "address": "0x89D5D29017366Ed4165e615FBf51e8250D2Aa894",
+      "transaction_hash": "0xd8116c2728452a5cc81419635c6f79ca0a7dda9d90293330f035d6c2566fba73",
+      "block": 1,
+      "runtime_code_hash": "0x270a5b176c8923b589e18b06daa8377a5ca6c8804d94370910713c0248d59dd7"
+    },
+    {
+      "artifact": "contracts/out/PayeeLatch.sol/PayeeLatch.json",
+      "address": "0x54e25b0A8b6C5B28D0A5bddD00632e9132FA433a",
+      "transaction_hash": "0x15d75bd2434602670235348514639ec23b9a70f5544ec24a5640c5116a215a81",
+      "block": 2,
+      "runtime_code_hash": "0xa9e0046f8c32fd6cb22e8db8bcbb5b5244ccdbedb628fa7fcbc2c0ecc007e882"
+    }
+  ],
+  "token": "0x89D5D29017366Ed4165e615FBf51e8250D2Aa894",
+  "payee_latch": "0x54e25b0A8b6C5B28D0A5bddD00632e9132FA433a",
+  "owner": "0x997de35E692aB18e1379b1046B210166b09aef6E",
+  "operator": "0xb56De192AcC5C12767b9fda990Fceeecd231e354",
+  "error": "KeyboardInterrupt: interrupted"
+}

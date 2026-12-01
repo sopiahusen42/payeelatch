@@ -1,0 +1,30 @@
+Compiling 1 files with Solc 0.8.30
+Solc 0.8.30 finished in 2.24s
+Compiler run successful!
+
+Ran 7 tests for test/PayeeLatch.t.sol:PayeeLatchTest
+[FAIL: call reverted as expected, but without data] testScheduleOwnerOnly() (gas: 362380)
+[FAIL: EvmError: Revert] testScheduleRecordsDeadlineAndEmits() (gas: 363509)
+[FAIL: call reverted as expected, but without data] testScheduleRejectsCurrentBeneficiary() (gas: 361945)
+[FAIL: call reverted as expected, but without data] testScheduleRejectsMissingSupplier() (gas: 312432)
+[FAIL: call reverted as expected, but without data] testScheduleRejectsTimestampTruncation() (gas: 362282)
+[FAIL: call reverted as expected, but without data] testScheduleRejectsZeroBeneficiary() (gas: 361745)
+[FAIL: EvmError: Revert] testScheduleReplacementRestartsFullDelay() (gas: 360755)
+Suite result: FAILED. 0 passed; 7 failed; 0 skipped; finished in 1.58ms (1.99ms CPU time)
+
+Ran 1 test suite in 8.75ms (1.58ms CPU time): 0 tests passed, 7 failed, 0 skipped (7 total tests)
+
+Failing tests:
+Encountered 7 failing tests in test/PayeeLatch.t.sol:PayeeLatchTest
+[FAIL: call reverted as expected, but without data] testScheduleOwnerOnly() (gas: 362380)
+[FAIL: EvmError: Revert] testScheduleRecordsDeadlineAndEmits() (gas: 363509)
+[FAIL: call reverted as expected, but without data] testScheduleRejectsCurrentBeneficiary() (gas: 361945)
+[FAIL: call reverted as expected, but without data] testScheduleRejectsMissingSupplier() (gas: 312432)
+[FAIL: call reverted as expected, but without data] testScheduleRejectsTimestampTruncation() (gas: 362282)
+[FAIL: call reverted as expected, but without data] testScheduleRejectsZeroBeneficiary() (gas: 361745)
+[FAIL: EvmError: Revert] testScheduleReplacementRestartsFullDelay() (gas: 360755)
+
+Encountered a total of 7 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 7 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

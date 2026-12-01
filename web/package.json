@@ -1,0 +1,17 @@
+{
+  "name": "payeelatch-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/core.test.js tests/client.test.js tests/dashboard.test.js",
+    "test:browser": "node --test tests/browser.test.js",
+    "test:all": "node --test tests/*.test.js",
+    "probe": "node tests/live-read.mjs",
+    "check": "node --check app.js && node --check core.js && node --check client.js && node --check abi.js"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@playwright/test": "1.58.2"
+  }
+}

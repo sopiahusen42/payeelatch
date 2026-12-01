@@ -1,0 +1,22 @@
+Compiling 1 files with Solc 0.8.30
+Solc 0.8.30 finished in 4.42s
+Compiler run successful!
+
+Ran 3 tests for test/PayeeLatch.t.sol:PayeeLatchTest
+[FAIL: call reverted as expected, but without data] testCancelInvoiceOwnerOnly() (gas: 878970)
+[FAIL: call reverted as expected, but without data] testCancelInvoiceRejectsUnknownInvoice() (gas: 686746)
+[FAIL: EvmError: Revert] testCancelInvoiceTerminalAndEmits() (gas: 880055)
+Suite result: FAILED. 0 passed; 3 failed; 0 skipped; finished in 1.95ms (1.56ms CPU time)
+
+Ran 1 test suite in 10.51ms (1.95ms CPU time): 0 tests passed, 3 failed, 0 skipped (3 total tests)
+
+Failing tests:
+Encountered 3 failing tests in test/PayeeLatch.t.sol:PayeeLatchTest
+[FAIL: call reverted as expected, but without data] testCancelInvoiceOwnerOnly() (gas: 878970)
+[FAIL: call reverted as expected, but without data] testCancelInvoiceRejectsUnknownInvoice() (gas: 686746)
+[FAIL: EvmError: Revert] testCancelInvoiceTerminalAndEmits() (gas: 880055)
+
+Encountered a total of 3 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 3 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

@@ -1,0 +1,152 @@
+{
+  "mode": "local-anvil-only",
+  "chain_id": 44005,
+  "status": "passed",
+  "steps": [
+    "LOCAL ONLY chain=44005 token=0xB7ce3Bf50E839ED1Ad2a5763242B22b903A0070A latch=0xE8629bD3db0519E47AdC3176F42a3829f4629b77",
+    "PAY amount=30000000 generation=1 beneficiary=0x647554B2Ba15D1A3c737119E441DC50FFcaEC1ac; event=ledger=token deltas; tx=0x589a6eb48d01e1d1287351b6afbd0deed3f58bc66d5307c4a2674a7d3b624f59",
+    "REJECT duplicate captured invoice: InvoiceAlreadyPaid 0x322be652; mined status=0; state unchanged; tx=0x9c7eeb4233adfad0d23a477e238550f949640a822ea3cde7e87164c5a6c892e9",
+    "REJECT remaining session cap: CapExceeded 0xa4875a49; mined status=0; state unchanged; tx=0x7311cb7413ee8fc6d6051b71493bba220570cd33165e38260dd7a815e1a37837",
+    "REJECT revoked session: InactiveSession 0xf542cc1e; mined status=0; state unchanged; tx=0xb3c128453ccf43863604aed98572f5a4a3ca8543f96c256e7a34a1dc1cc7844e",
+    "REJECT rotation before cooling-off: RotationNotReady 0x0f1f7e1a; mined status=0; state unchanged; tx=0x0f5184f8e4ab399580727d83aaf00d247f9eca571aa9acdc18e43072492096ba",
+    "REJECT stale pre-rotation invoice: StaleBeneficiary 0x243280fc; mined status=0; state unchanged; tx=0x171cac67afc42f2ac0cb5e30672e3f888620f5c37746b6d2d3e67128f4c12a87",
+    "PAY amount=12000000 generation=3 beneficiary=0xb599DDd56C1bCF3638df4fe51B4cB59B1e6F9102; event=ledger=token deltas; tx=0xd13db8b805556d791bc4ce35f7c4db4eca63e88b7f102446747b644aff11e46f",
+    "REJECT cancelled invoice: InvoiceIsCancelled 0xabbaf28d; mined status=0; state unchanged; tx=0x48acc0cb32e6b57d040a6ac053cf9b3dac4e7698b34872267b391f7e43fbf2a9",
+    "REJECT expired invoice: InvoiceExpired 0xf04e9cf0; mined status=0; state unchanged; tx=0xbbc5fb0a49c290edcef60410decbb04ec2f9b216f0cab2af24d9d33b9c3ccc97",
+    "REJECT unauthorized owner control: Unauthorized 0x82b42900; mined status=0; state unchanged; tx=0x0fde46ca3c4802908781b2b42ef24ec685e74a6b5bf69cb2b63d7207d22b18db",
+    "REJECT unknown invoice: UnknownInvoice 0xdec3891d; mined status=0; state unchanged; tx=0x06fa8fe25cc2d6e2648efdcc6427078b4e52375d63304df5eea800e68d4e4a15",
+    "REJECT zero supplier id: InvalidSupplierId 0x682c279b; mined status=0; state unchanged; tx=0xb11d4985975ca502489a6da87de157057b7ce282fd7278a99e119021e25ca9ae",
+    "REJECT zero invoice amount: InvalidAmount 0x2c5211c6; mined status=0; state unchanged; tx=0xa9a65da3eda6a897f5f7261105c95baccaaa607cead5831f4a08cfb41d84e559",
+    "REJECT unknown selector: unknown selector 0x; mined status=0; state unchanged; tx=0x8d1716e746dea3d719d7ce0fcb67533cd43c266fba23b8bfee0e856bb8d6010e",
+    "REJECT truncated payInvoice ABI: unknown selector 0x; mined status=0; state unchanged; tx=0x25482a458c2baebd7cf70eed41ee527fb3a7c59eb549560db4f3b6308ad55d2b",
+    "REJECT nonpayable native value: unknown selector 0x; mined status=0; state unchanged; tx=0xa19b072fbbac0986d002aa601fd12238bc718b63ffedc978d23be176216cc6f6",
+    "REJECT expired operator session: SessionExpired 0x1fd05a4a; mined status=0; state unchanged; tx=0x564781ab0e6fd044a8f66a60d20511b3c1ff63d1dc106d0decf7504c766bbfca",
+    "AUDIT InvoicePaid=42000000 invoice ledger=42000000 wallet debit=42000000 beneficiary credit=42000000",
+    "CHECK no-return ERC20 compatibility on separate fixture deployment",
+    "NO-RETURN ERC20: event=invoice ledger=session spent=token balance delta 7000000",
+    "OPT-IN NETWORK HELPERS: local deploy + demo-start + early-finish rejection + demo-finish passed; no external broadcasts"
+  ],
+  "payments": 2,
+  "rejections": 15,
+  "three_way_audit": true,
+  "anvil_stopped": true,
+  "contract_artifact_keccak256": "0x428fcd1dd789c0045cf338e46a5f3629d09e132bb76a0b0821bf0a203ecf265c",
+  "compiler": {
+    "version": "0.8.30+commit.73712a01"
+  },
+  "deployments": [
+    {
+      "artifact": "script/fixtures/out/HarnessToken.sol/HarnessToken.json",
+      "address": "0xB7ce3Bf50E839ED1Ad2a5763242B22b903A0070A",
+      "transaction_hash": "0xac4c0b4aa686917b4f9fe7a269b0bdda456baf9a1a2eeb4d0f4838313dd7755e",
+      "block": 1,
+      "runtime_code_hash": "0x270a5b176c8923b589e18b06daa8377a5ca6c8804d94370910713c0248d59dd7"
+    },
+    {
+      "artifact": "contracts/out/PayeeLatch.sol/PayeeLatch.json",
+      "address": "0xE8629bD3db0519E47AdC3176F42a3829f4629b77",
+      "transaction_hash": "0x4596f539e4f582967f34febcdceaa77896323cbfe60d6357e7b9a5f322b621c9",
+      "block": 2,
+      "runtime_code_hash": "0xb3cc6a14a9ef62654bbc14b4e903337501c50b30a05fca7f68894b3875fe2633"
+    },
+    {
+      "artifact": "script/fixtures/out/HarnessNoReturnToken.sol/HarnessNoReturnToken.json",
+      "address": "0xC010f38522b7D9285719e209Ce53Aa3B6E90ef07",
+      "transaction_hash": "0xa2d648014f31aca6061a1aed82961100bdc10a57ffa1a3e643209e86944d9640",
+      "block": 40,
+      "runtime_code_hash": "0x8e933a77c8728ecb1f0ddc75499bf55061a100764fd3e60e89f604ee86635be1"
+    },
+    {
+      "artifact": "contracts/out/PayeeLatch.sol/PayeeLatch.json",
+      "address": "0xeA073aCA119b3b6CC8120Efae35C476DC291432D",
+      "transaction_hash": "0xc0780186356ed8023890c4c40ac5437f6e368967a6494c8437acbf866a0b692e",
+      "block": 41,
+      "runtime_code_hash": "0x122943791195bf5930a1b24276480f3113e89bc688ed0028f956afebf7e5db1a"
+    }
+  ],
+  "token": "0xB7ce3Bf50E839ED1Ad2a5763242B22b903A0070A",
+  "payee_latch": "0xE8629bD3db0519E47AdC3176F42a3829f4629b77",
+  "owner": "0x4214c96678fCC930Ec4D9B10Cb8F4F962fB9fcfD",
+  "operator": "0xf97235Ca0134Cd90E58abeb59aCe6B9B328c68BE",
+  "payment_receipts": [
+    {
+      "invoice_id": "0x692e3fbb06193c3a65b6ccb60c9ec6fb32af21c16d3f6ac10039258c2a5d4d2d",
+      "beneficiary": "0x647554B2Ba15D1A3c737119E441DC50FFcaEC1ac",
+      "amount": 30000000,
+      "generation": 1,
+      "transaction_hash": "0x589a6eb48d01e1d1287351b6afbd0deed3f58bc66d5307c4a2674a7d3b624f59"
+    },
+    {
+      "invoice_id": "0x7f827a8f96ad891a0279692713d2b322c26985c9d6ed2451c1b2d7fc5fc62718",
+      "beneficiary": "0xb599DDd56C1bCF3638df4fe51B4cB59B1e6F9102",
+      "amount": 12000000,
+      "generation": 3,
+      "transaction_hash": "0xd13db8b805556d791bc4ce35f7c4db4eca63e88b7f102446747b644aff11e46f"
+    }
+  ],
+  "reconciled_amount": 42000000,
+  "scenario_status": "passed",
+  "stage": "complete",
+  "testnet_sender_exercised_locally": true,
+  "no_return_token_verified": true,
+  "no_return_payment_tx": "0x3554d6f242504d985d2c004420f90ff545332d47ee9269d0d33e03372be6518a",
+  "network_script_local_demo_verified": true,
+  "network_script_local_demo": {
+    "mode": "local-anvil-only",
+    "chain_id": 44005,
+    "status": "completed",
+    "latch": "0x74FA8192f42A3F34994C147D56cDeeF8BE5D35C0",
+    "operator": "0xf97235Ca0134Cd90E58abeb59aCe6B9B328c68BE",
+    "supplier_id": "0x007cfc559b5350410fef11ba848a1536ced2673aa2182cec73def19e4f0fabfe",
+    "invoice_ids": {
+      "good": "0x5a401edc621cd30c85014f544a70e9a4d37506f0a0423cb50afb93e5926aa42e",
+      "cap": "0x5f3a267bde3be5f39fa245fd8e38392abb5df718712894361a384c1651ccd1ea",
+      "revoked": "0x1264dd15e9395dbd7ac32a4fa33cd145ca1b1aba8f66c65ae559d9e62df082cc",
+      "stale": "0xb23502ef1d50be8009ecc3ab4d8004e275a1706737df74be021ab6c77ce41776",
+      "fresh": "0xc3479231bc7f1f0acddc87b2c6016508bb83ec955ad636e5aef2ed94382992f0"
+    },
+    "amount_raw": 1000000,
+    "new_beneficiary": "0xb599DDd56C1bCF3638df4fe51B4cB59B1e6F9102",
+    "activate_after": 1796169313,
+    "payments": [
+      {
+        "invoice_id": "0x5a401edc621cd30c85014f544a70e9a4d37506f0a0423cb50afb93e5926aa42e",
+        "beneficiary": "0x647554B2Ba15D1A3c737119E441DC50FFcaEC1ac",
+        "amount": 1000000,
+        "transaction_hash": "0x2f2b20669eb4a4fab8e0c4e3fe18c6b5931346da0abf739c64dd4b3d0fe5882e",
+        "three_way_audit": true
+      },
+      {
+        "invoice_id": "0xc3479231bc7f1f0acddc87b2c6016508bb83ec955ad636e5aef2ed94382992f0",
+        "beneficiary": "0xb599DDd56C1bCF3638df4fe51B4cB59B1e6F9102",
+        "amount": 1000000,
+        "transaction_hash": "0x6fb2ac1ddbbe5c2a74cb69017805ef52c4e902c4e4aea9f5e0a57e36e5f19ae6",
+        "three_way_audit": true
+      }
+    ],
+    "transactions": [
+      "0xad18cd7fb66b5556cc5b424cb9d0fdda6175e911c15345753dde5f0df905b771",
+      "0x11a5702576fd027e5d04ba197b55dbf3f13f2ea782d7cc32496141d1e6e6c131",
+      "0xbbf25b1905e9c9527513dde848a4521b87a6915f5c950cd772d05c41c26cb171",
+      "0x0925f55b61d6b0f3ab3b423d10fb2af50026fa305d4b1eb44970356136c2e01c",
+      "0xb496e66676e274340a6c6f1059460606d45b3c8839d5854225233596aa395412",
+      "0xd01ad682ed0d4a6487c0045d5fd5f9414461117b98e4f77adb85d9ecd7378206",
+      "0x924fca3da6eccd4b5970e2578521bf87b03c690669e30f94d7696139e0c4da9e",
+      "0x11f9d00dc4bb7a61308b801ff2f3c4f11d82b5c06101d2c08fc9346b1492a7e4",
+      "0x2f2b20669eb4a4fab8e0c4e3fe18c6b5931346da0abf739c64dd4b3d0fe5882e",
+      "0xa8ccf3aced48105f6b93da2027e9ea59f103a14ccebdb622d2dce4d75e15ef5e",
+      "0xa91b1eaa3861a3e5bc132fe468f10cd68e6d65f143a833e7790429152bce0d3f",
+      "0xb0d1637c7b293b55f2c276a3a5c883a8d386ab17d40e4da596de7a616839ce6b",
+      "0x7f4115e379194f227af5d3e894c98e16066c2be20f699457045cd2c31e5906cc",
+      "0x36d3659529591148a6efe31eac9eae0512893fdecad332575e6807df22f433b8",
+      "0x6fb2ac1ddbbe5c2a74cb69017805ef52c4e902c4e4aea9f5e0a57e36e5f19ae6",
+      "0x34b7b7ab5cc0ac05fed05745e8fe88d98bddbab30b2664afb3ca5ab27c2efeef"
+    ],
+    "rejections": [
+      "duplicate",
+      "cap",
+      "revoked",
+      "stale-beneficiary-invoice"
+    ]
+  }
+}

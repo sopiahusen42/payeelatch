@@ -1,0 +1,26 @@
+Compiling 1 files with Solc 0.8.30
+Solc 0.8.30 finished in 9.83s
+Compiler run successful!
+
+Ran 5 tests for test/PayeeLatch.t.sol:PayeeLatchTest
+[FAIL: next call did not revert as expected] testTokenExtraRecipientCreditRejectedAtomically() (gas: 1854697)
+[FAIL: next call did not revert as expected] testTokenLyingSuccessWithoutMovementRejectedAtomically() (gas: 1829056)
+[FAIL: next call did not revert as expected] testTokenRecipientFeeRejectedAtomically() (gas: 1856149)
+[FAIL: next call did not revert as expected] testTokenSelfBeneficiaryCannotFabricatePaidReceipt() (gas: 1705080)
+[FAIL: next call did not revert as expected] testTokenSenderSurchargeRejectedAtomically() (gas: 1855291)
+Suite result: FAILED. 0 passed; 5 failed; 0 skipped; finished in 5.21ms (2.44ms CPU time)
+
+Ran 1 test suite in 14.01ms (5.21ms CPU time): 0 tests passed, 5 failed, 0 skipped (5 total tests)
+
+Failing tests:
+Encountered 5 failing tests in test/PayeeLatch.t.sol:PayeeLatchTest
+[FAIL: next call did not revert as expected] testTokenExtraRecipientCreditRejectedAtomically() (gas: 1854697)
+[FAIL: next call did not revert as expected] testTokenLyingSuccessWithoutMovementRejectedAtomically() (gas: 1829056)
+[FAIL: next call did not revert as expected] testTokenRecipientFeeRejectedAtomically() (gas: 1856149)
+[FAIL: next call did not revert as expected] testTokenSelfBeneficiaryCannotFabricatePaidReceipt() (gas: 1705080)
+[FAIL: next call did not revert as expected] testTokenSenderSurchargeRejectedAtomically() (gas: 1855291)
+
+Encountered a total of 5 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 5 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

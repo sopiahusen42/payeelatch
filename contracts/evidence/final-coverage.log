@@ -1,0 +1,193 @@
+Warning: `--ir-minimum` enables `viaIR` with minimum optimization, which can result in inaccurate source mappings.
+Only use this flag as a workaround if you are experiencing "stack too deep" errors.
+Note that `viaIR` is production ready since Solidity 0.8.13 and above.
+See more: https://book.getfoundry.sh/guides/best-practices/stack-too-deep
+Compiling 22 files with Solc 0.8.30
+Solc 0.8.30 finished in 6.53s
+Compiler run successful!
+Analysing contracts...
+Running tests...
+
+Ran 131 tests for test/PayeeLatch.t.sol:PayeeLatchTest
+[PASS] testActivationCannotRepeat() (gas: 3041021)
+[PASS] testActivationEpochOverflowFailsClosedWithDescriptiveError() (gas: 2991777)
+[PASS] testActivationOneSecondEarlyFails() (gas: 2990240)
+[PASS] testActivationPermissionlessAtExactDeadlineClearsPending() (gas: 3001625)
+[PASS] testActivationRejectsUnknownSupplier() (gas: 2859111)
+[PASS] testActivationReplacementCannotReuseOldDeadline() (gas: 3040030)
+[PASS] testActivationRequiresPending() (gas: 2924795)
+[PASS] testActivationSupportsExplicitZeroDelay() (gas: 2994547)
+[PASS] testAllMutatingEntryPointsRejectNativeValue() (gas: 3519152)
+[PASS] testApprovalAfterActivationCapturesNewEpoch() (gas: 3162207)
+[PASS] testApprovalCannotOverwriteExistingInvoice() (gas: 3100451)
+[PASS] testApprovalOwnerOnly() (gas: 2926604)
+[PASS] testApprovalRejectsExpiryAtNow() (gas: 2930627)
+[PASS] testApprovalRejectsPastExpiry() (gas: 2928854)
+[PASS] testApprovalRejectsUnknownSupplier() (gas: 2867650)
+[PASS] testApprovalRejectsZeroAmount() (gas: 2929218)
+[PASS] testApprovalRejectsZeroDocumentHash() (gas: 2930233)
+[PASS] testApprovalRejectsZeroId() (gas: 2925721)
+[PASS] testApprovalSnapshotsExactGetterTupleAndEmits() (gas: 3056135)
+[PASS] testApprovalWhileRotationPendingUsesCurrentNotPendingBeneficiary() (gas: 3108030)
+[PASS] testCancelInvoiceOwnerOnly() (gas: 3076845)
+[PASS] testCancelInvoiceRejectsUnknownInvoice() (gas: 2861974)
+[PASS] testCancelInvoiceTerminalAndEmits() (gas: 3222676)
+[PASS] testCancelMaturedRotationPreventsPermissionlessActivation() (gas: 3038118)
+[PASS] testCancelRotationClearsPendingWithoutChangingEpoch() (gas: 3054384)
+[PASS] testCancelRotationOwnerOnly() (gas: 2983491)
+[PASS] testCancelRotationRejectsUnknownSupplier() (gas: 2859244)
+[PASS] testCancelRotationRequiresPending() (gas: 2926966)
+[PASS] testConstructorPinsImmutableConfiguration() (gas: 2826790)
+[PASS] testConstructorRejectsNonContractToken() (gas: 303288)
+[PASS] testConstructorRejectsZeroToken() (gas: 298702)
+[PASS] testFuzzCapCannotBeExceeded(uint128,uint128) (runs: 256, μ: 3287790, ~: 3322135)
+[PASS] testFuzzGrantRevokeGenerationsNeverReuse(uint8) (runs: 256, μ: 3338326, ~: 3233474)
+[PASS] testFuzzInvoiceSnapshotDoesNotMutateWithSupplier(uint128,bytes32) (runs: 256, μ: 3165168, ~: 3165211)
+[PASS] testFuzzRotationNeverActivatesBeforeConfiguredDelay(uint32,uint32) (runs: 256, μ: 3056471, ~: 3057104)
+[PASS] testInvalidRotationReplacementLeavesExistingPendingUntouched() (gas: 2998018)
+[PASS] testInvalidSessionReplacementLeavesExistingGrantUntouched() (gas: 3367874)
+[PASS] testMaximumUintAmountPaysWithoutCapArithmeticOverflow() (gas: 3540301)
+[PASS] testPaidInvoiceCannotBeCancelled() (gas: 3357431)
+[PASS] testPaidInvoiceIdNeverReusable() (gas: 3360006)
+[PASS] testPaymentAcceptsExactRemainingCap() (gas: 3584050)
+[PASS] testPaymentInsufficientBalanceFailsAtomicallyWithDescriptiveError() (gas: 3528707)
+[PASS] testPaymentNewApprovalAfterRotationPaysReplacement() (gas: 3589177)
+[PASS] testPaymentOwnerHasNoImplicitSessionBypass() (gas: 3210287)
+[PASS] testPaymentOwnerReplacementExplicitlyResetsSpent() (gas: 3372435)
+[PASS] testPaymentPendingRotationDoesNotRedirectInvoice() (gas: 3383868)
+[PASS] testPaymentReconcilesEventLedgerAndBothTokenBalances() (gas: 3364743)
+[PASS] testPaymentRejectsCancelledInvoice() (gas: 3278409)
+[PASS] testPaymentRejectsCapExceededAtomically() (gas: 3576381)
+[PASS] testPaymentRejectsDuplicateWithoutChangingBalancesOrSpent() (gas: 3380393)
+[PASS] testPaymentRejectsInvoiceAtExactExpiry() (gas: 3373059)
+[PASS] testPaymentRejectsRevokedSessionImmediately() (gas: 3256546)
+[PASS] testPaymentRejectsSessionAtExactExpiry() (gas: 3264666)
+[PASS] testPaymentRejectsStaleEpochAfterRotationAtomically() (gas: 3389854)
+[PASS] testPaymentRejectsUnknownInvoice() (gas: 3213196)
+[PASS] testPaymentRequiresActiveOperatorSession() (gas: 3210532)
+[PASS] testPaymentReturnToOriginalAddressDoesNotReviveStaleInvoice() (gas: 3451233)
+[PASS] testPaymentRevokeRetainsSpentAndOnlyOwnerRegrantResetsIt() (gas: 3732078)
+[PASS] testPaymentSucceedsOneSecondBeforeInvoiceExpiry() (gas: 3466341)
+[PASS] testPaymentSucceedsOneSecondBeforeSessionExpiry() (gas: 3365227)
+[PASS] testReentrancyCannotActivateMaturedRotationDuringPayment() (gas: 5035133)
+[PASS] testReentrancyCannotApproveInvoice() (gas: 5286303)
+[PASS] testReentrancyCannotCancelInvoice() (gas: 5186330)
+[PASS] testReentrancyCannotCancelRotation() (gas: 5186825)
+[PASS] testReentrancyCannotPaySecondInvoiceEvenWithValidTokenSession() (gas: 5245647)
+[PASS] testReentrancyCannotRegisterSupplier() (gas: 5210836)
+[PASS] testReentrancyCannotReplaceSessionFromOwnerTokenCallback() (gas: 5008036)
+[PASS] testReentrancyCannotRevokeSession() (gas: 5185314)
+[PASS] testReentrancyCannotScheduleRotation() (gas: 5211320)
+[PASS] testReentrancyCannotWithdrawDuringPaymentEvenWhenTokenIsOwner() (gas: 4989403)
+[PASS] testReentrancyCannotWithdrawRecursivelyEvenWhenTokenIsOwner() (gas: 4605059)
+[PASS] testReentrancySameInvoiceReturnsGuardNotDuplicateError() (gas: 4957516)
+[PASS] testRegistrationCannotOverwriteIdentity() (gas: 2933157)
+[PASS] testRegistrationCapturesEpochOneAndEmits() (gas: 2886633)
+[PASS] testRegistrationOwnerOnly() (gas: 2861041)
+[PASS] testRegistrationRejectsZeroBeneficiary() (gas: 2857535)
+[PASS] testRegistrationRejectsZeroId() (gas: 2857359)
+[PASS] testRevokeOneOperatorDoesNotDisableOtherSession() (gas: 3451579)
+[PASS] testRevokeSessionImmediateInactiveAndIncrementsGeneration() (gas: 3083162)
+[PASS] testRevokeSessionOwnerOnly() (gas: 2858785)
+[PASS] testRevokeSessionRejectsZeroOperator() (gas: 2857450)
+[PASS] testRevokeSessionUnknownOperatorCreatesTombstoneGeneration() (gas: 2880110)
+[PASS] testRotationDoesNotInvalidateOtherSupplier() (gas: 3489395)
+[PASS] testScheduleOwnerOnly() (gas: 2923633)
+[PASS] testScheduleRecordsDeadlineAndEmits() (gas: 2949112)
+[PASS] testScheduleRejectsCurrentBeneficiary() (gas: 2926845)
+[PASS] testScheduleRejectsMissingSupplier() (gas: 2861332)
+[PASS] testScheduleRejectsTimestampTruncation() (gas: 2926921)
+[PASS] testScheduleRejectsZeroBeneficiary() (gas: 2925341)
+[PASS] testScheduleReplacementRestartsFullDelay() (gas: 2993229)
+[PASS] testScheduleSamePendingAddressRestartsDelay() (gas: 3053712)
+[PASS] testSessionCapsAreIsolatedAcrossOperators() (gas: 3697543)
+[PASS] testSessionGrantExactTupleAndEmits() (gas: 2909116)
+[PASS] testSessionGrantGenerationOverflowFailsClosedWithDescriptiveError() (gas: 3215976)
+[PASS] testSessionGrantOwnerOnly() (gas: 2861710)
+[PASS] testSessionGrantRejectsExpiryAtNow() (gas: 2858393)
+[PASS] testSessionGrantRejectsPastExpiry() (gas: 2861243)
+[PASS] testSessionGrantRejectsZeroCap() (gas: 2858299)
+[PASS] testSessionGrantRejectsZeroOperator() (gas: 2859927)
+[PASS] testSessionReplacementIncrementsGeneration() (gas: 2960222)
+[PASS] testSessionRevokeGenerationOverflowFailsClosedWithDescriptiveError() (gas: 3214165)
+[PASS] testTokenBalanceFailureAfterTransferRollsBackMovementAndLedger() (gas: 4911251)
+[PASS] testTokenEmptyBalanceQueryFailsClosed() (gas: 4880973)
+[PASS] testTokenExtraRecipientCreditRejectedAtomically() (gas: 5095755)
+[PASS] testTokenFalseReturnRejectsAndRollsBack() (gas: 4845455)
+[PASS] testTokenLyingSuccessWithoutMovementRejectedAtomically() (gas: 5066047)
+[PASS] testTokenNoReturnTransferSupported() (gas: 4851397)
+[PASS] testTokenNoncanonicalBoolRejectsAndRollsBack() (gas: 4881036)
+[PASS] testTokenOversizedBalanceQueryFailsClosed() (gas: 4879849)
+[PASS] testTokenOversizedTransferReturnRejectedAtomically() (gas: 4880146)
+[PASS] testTokenPreexistingRecipientBalanceUsesDeltaNotAbsoluteBalance() (gas: 3349612)
+[PASS] testTokenRecipientBalanceDecreaseRejectedAtomically() (gas: 4899376)
+[PASS] testTokenRecipientFeeRejectedAtomically() (gas: 5098101)
+[PASS] testTokenRevertingBalanceQueryFailsClosed() (gas: 4880391)
+[PASS] testTokenRevertingTransferUsesDescriptiveError() (gas: 4847646)
+[PASS] testTokenSelfBeneficiaryCannotFabricatePaidReceipt() (gas: 3517012)
+[PASS] testTokenSenderBalanceIncreaseRejectedAtomically() (gas: 5090564)
+[PASS] testTokenSenderSurchargeRejectedAtomically() (gas: 5096416)
+[PASS] testTokenShortBalanceQueryFailsClosed() (gas: 4880692)
+[PASS] testTokenShortMalformedReturnRejectsAndRollsBack() (gas: 4880351)
+[PASS] testWithdrawOwnerOnly() (gas: 3209653)
+[PASS] testWithdrawReentrancyCannotPayInvoice() (gas: 4993405)
+[PASS] testWithdrawRejectsFalseAndRollsBack() (gas: 4745192)
+[PASS] testWithdrawRejectsFeeAndRollsBack() (gas: 4788794)
+[PASS] testWithdrawRejectsInsufficientBalance() (gas: 3216381)
+[PASS] testWithdrawRejectsSelfRecipient() (gas: 3210000)
+[PASS] testWithdrawRejectsZeroAmount() (gas: 3207276)
+[PASS] testWithdrawRejectsZeroRecipient() (gas: 3208456)
+[PASS] testWithdrawReturnsExactFullHeldBalanceAndEmits() (gas: 3267870)
+[PASS] testWithdrawSupportsNoReturnToken() (gas: 4763165)
+[PASS] testWithdrawalAfterPaymentDoesNotAlterPaidLedger() (gas: 3425602)
+Suite result: ok. 131 passed; 0 failed; 0 skipped; finished in 520.16ms (1.19s CPU time)
+
+Ran 1 test for test/PayeeLatchInvariant.t.sol:PayeeLatchInvariantTest
+[PASS]
+PayeeLatchInvariantTest invariants:
+[PASS] invariantInvoiceLedgerNeverBothPaidAndCancelled
+[PASS] invariantSessionSpentAndGenerationMatchModel
+[PASS] invariantSupplierEpochMatchesActivations
+[PASS] invariantTokenConservationAndExactBeneficiaryReceipts
+ PayeeLatchInvariantTest invariants (runs: 128, calls: 4096, reverts: 0)
+
+╭--------------+----------------+-------+---------+----------╮
+| Contract     | Selector       | Calls | Reverts | Discards |
++============================================================+
+| LatchHandler | activate       | 423   | 0       | 0        |
+|--------------+----------------+-------+---------+----------|
+| LatchHandler | advance        | 406   | 0       | 0        |
+|--------------+----------------+-------+---------+----------|
+| LatchHandler | approve        | 412   | 0       | 0        |
+|--------------+----------------+-------+---------+----------|
+| LatchHandler | cancel         | 389   | 0       | 0        |
+|--------------+----------------+-------+---------+----------|
+| LatchHandler | cancelRotation | 384   | 0       | 0        |
+|--------------+----------------+-------+---------+----------|
+| LatchHandler | grant          | 436   | 0       | 0        |
+|--------------+----------------+-------+---------+----------|
+| LatchHandler | pay            | 411   | 0       | 0        |
+|--------------+----------------+-------+---------+----------|
+| LatchHandler | revoke         | 406   | 0       | 0        |
+|--------------+----------------+-------+---------+----------|
+| LatchHandler | schedule       | 421   | 0       | 0        |
+|--------------+----------------+-------+---------+----------|
+| LatchHandler | withdraw       | 408   | 0       | 0        |
+╰--------------+----------------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 6.02s (6.02s CPU time)
+
+Ran 2 test suites in 6.03s (6.54s CPU time): 132 tests passed, 0 failed, 0 skipped (132 total tests)
+
+╭--------------------------------+------------------+------------------+-----------------+-----------------╮
+| File                           | % Lines          | % Statements     | % Branches      | % Funcs         |
++==========================================================================================================+
+| src/PayeeLatch.sol             | 99.17% (120/121) | 99.42% (170/171) | 100.00% (48/48) | 100.00% (16/16) |
+|--------------------------------+------------------+------------------+-----------------+-----------------|
+| test/PayeeLatch.t.sol          | 76.81% (53/69)   | 76.81% (53/69)   | 81.48% (22/27)  | 100.00% (10/10) |
+|--------------------------------+------------------+------------------+-----------------+-----------------|
+| test/PayeeLatchInvariant.t.sol | 100.00% (65/65)  | 97.73% (86/88)   | 81.82% (9/11)   | 100.00% (12/12) |
+|--------------------------------+------------------+------------------+-----------------+-----------------|
+| Total                          | 93.33% (238/255) | 94.21% (309/328) | 91.86% (79/86)  | 100.00% (38/38) |
+╰--------------------------------+------------------+------------------+-----------------+-----------------╯
+Wrote LCOV report.

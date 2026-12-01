@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "spec_api_differences": [],
+  "functions": 16,
+  "events": 10,
+  "custom_errors": 33,
+  "getter_tuple_names_types_order": "exact",
+  "immutables": [
+    "token",
+    "owner",
+    "rotationDelay"
+  ],
+  "compiler": "0.8.30+commit.73712a01",
+  "evm_version": "paris",
+  "via_ir": true,
+  "optimizer_runs": 200,
+  "runtime_bytes": 5361,
+  "abi_path": "abi/PayeeLatch.json",
+  "source_sha256": "3a76da670510a4c918781bef706cd5e98f426915c33f90ecebe411eb01744da6"
+}

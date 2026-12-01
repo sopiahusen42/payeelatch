@@ -1,0 +1,11 @@
+Compiling 2 files with Solc 0.8.30
+Solc 0.8.30 finished in 2.13s
+Compiler run successful!
+
+Ran 3 tests for test/PayeeLatch.t.sol:PayeeLatchTest
+[PASS] testConstructorPinsImmutableConfiguration() (gas: 181474)
+[PASS] testConstructorRejectsNonContractToken() (gas: 100248)
+[PASS] testConstructorRejectsZeroToken() (gas: 97406)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 1.70ms (744.28µs CPU time)
+
+Ran 1 test suite in 17.03ms (1.70ms CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)

@@ -1,0 +1,2 @@
+# Supported API range: exercised with web3 8.0.0 (Python 3.13).
+web3>=7,<9

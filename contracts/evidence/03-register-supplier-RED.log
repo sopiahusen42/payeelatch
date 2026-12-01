@@ -1,0 +1,26 @@
+Compiling 1 files with Solc 0.8.30
+Solc 0.8.30 finished in 1.97s
+Compiler run successful!
+
+Ran 5 tests for test/PayeeLatch.t.sol:PayeeLatchTest
+[FAIL: EvmError: Revert] testRegistrationCannotOverwriteIdentity() (gas: 194805)
+[FAIL: EvmError: Revert] testRegistrationCapturesEpochOneAndEmits() (gas: 197407)
+[FAIL: call reverted as expected, but without data] testRegistrationOwnerOnly() (gas: 196218)
+[FAIL: call reverted as expected, but without data] testRegistrationRejectsZeroBeneficiary() (gas: 195287)
+[FAIL: call reverted as expected, but without data] testRegistrationRejectsZeroId() (gas: 194960)
+Suite result: FAILED. 0 passed; 5 failed; 0 skipped; finished in 4.84ms (1.58ms CPU time)
+
+Ran 1 test suite in 14.09ms (4.84ms CPU time): 0 tests passed, 5 failed, 0 skipped (5 total tests)
+
+Failing tests:
+Encountered 5 failing tests in test/PayeeLatch.t.sol:PayeeLatchTest
+[FAIL: EvmError: Revert] testRegistrationCannotOverwriteIdentity() (gas: 194805)
+[FAIL: EvmError: Revert] testRegistrationCapturesEpochOneAndEmits() (gas: 197407)
+[FAIL: call reverted as expected, but without data] testRegistrationOwnerOnly() (gas: 196218)
+[FAIL: call reverted as expected, but without data] testRegistrationRejectsZeroBeneficiary() (gas: 195287)
+[FAIL: call reverted as expected, but without data] testRegistrationRejectsZeroId() (gas: 194960)
+
+Encountered a total of 5 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 5 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

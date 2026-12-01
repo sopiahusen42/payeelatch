@@ -1,0 +1,28 @@
+Compiling 1 files with Solc 0.8.30
+Solc 0.8.30 finished in 19.36s
+Compiler run successful!
+
+Ran 6 tests for test/PayeeLatch.t.sol:PayeeLatchTest
+[FAIL: assertion failed] testReentrancyCannotApproveInvoice() (gas: 2932593)
+[FAIL: assertion failed] testReentrancyCannotCancelInvoice() (gas: 2741798)
+[FAIL: assertion failed] testReentrancyCannotCancelRotation() (gas: 2723288)
+[FAIL: assertion failed] testReentrancyCannotRegisterSupplier() (gas: 2767406)
+[FAIL: assertion failed] testReentrancyCannotRevokeSession() (gas: 2720383)
+[FAIL: assertion failed] testReentrancyCannotScheduleRotation() (gas: 2748494)
+Suite result: FAILED. 0 passed; 6 failed; 0 skipped; finished in 3.08ms (6.12ms CPU time)
+
+Ran 1 test suite in 14.23ms (3.08ms CPU time): 0 tests passed, 6 failed, 0 skipped (6 total tests)
+
+Failing tests:
+Encountered 6 failing tests in test/PayeeLatch.t.sol:PayeeLatchTest
+[FAIL: assertion failed] testReentrancyCannotApproveInvoice() (gas: 2932593)
+[FAIL: assertion failed] testReentrancyCannotCancelInvoice() (gas: 2741798)
+[FAIL: assertion failed] testReentrancyCannotCancelRotation() (gas: 2723288)
+[FAIL: assertion failed] testReentrancyCannotRegisterSupplier() (gas: 2767406)
+[FAIL: assertion failed] testReentrancyCannotRevokeSession() (gas: 2720383)
+[FAIL: assertion failed] testReentrancyCannotScheduleRotation() (gas: 2748494)
+
+Encountered a total of 6 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 6 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

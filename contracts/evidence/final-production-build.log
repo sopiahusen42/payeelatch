@@ -1,0 +1,92 @@
+No files changed, compilation skipped
+
+╭--------------------+------------------+-------------------+--------------------+---------------------╮
+| Contract           | Runtime Size (B) | Initcode Size (B) | Runtime Margin (B) | Initcode Margin (B) |
++======================================================================================================+
+| AdversarialToken   | 2,823            | 2,850             | 21,753             | 46,302              |
+|--------------------+------------------+-------------------+--------------------+---------------------|
+| OwnerCallbackToken | 3,352            | 3,379             | 21,224             | 45,773              |
+|--------------------+------------------+-------------------+--------------------+---------------------|
+| PayeeLatch         | 5,361            | 5,658             | 19,215             | 43,494              |
+|--------------------+------------------+-------------------+--------------------+---------------------|
+| TestToken          | 469              | 496               | 24,107             | 48,656              |
+╰--------------------+------------------+-------------------+--------------------+---------------------╯
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ src/PayeeLatch.sol:59:13
+   │
+59 │         if (block.timestamp > type(uint64).max - uint256(rotationDelay)) revert TimestampOverflow();
+   │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+   ╭▸ src/PayeeLatch.sol:78:13
+   │
+78 │         if (block.timestamp < supplier.activateAfter) revert RotationNotReady();
+   │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/PayeeLatch.sol:138:13
+    │
+138 │         if (expiresAt <= block.timestamp) revert InvalidExpiry();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/PayeeLatch.sol:179:13
+    │
+179 │         if (expiresAt <= block.timestamp) revert InvalidExpiry();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[reentrancy-no-eth]: external call can be reentered before `entered` is updated
+    ╭▸ src/PayeeLatch.sol:268:47
+    │
+268 │         (bool success, bytes memory result) = token.call(abi.encodeCall(IERC20Latch.transfer, (to, amount)));
+    │                                               ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/PayeeLatch.sol:220:13
+    │
+220 │         if (block.timestamp >= session.expiresAt) revert SessionExpired();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators
+    ╭▸ src/PayeeLatch.sol:224:13
+    │
+224 │         if (block.timestamp >= invoice.expiresAt) revert InvoiceExpired();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/block-timestamp
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/PayeeLatch.sol:231:9
+    │
+231 │ ┏         emit InvoicePaid(
+232 │ ┃             invoiceId,
+233 │ ┃             invoice.supplierId,
+234 │ ┃             msg.sender,
+    ‡ ┃
+238 │ ┃             session.generation
+239 │ ┃         );
+    │ ┗━━━━━━━━━━┛
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ src/PayeeLatch.sol:296:9
+    │
+296 │         emit Withdrawn(to, amount);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+

@@ -1,0 +1,12 @@
+{
+  "kind": "REAL READ-ONLY PUBLIC RPC PROBE",
+  "capturedAt": "2026-12-01T22:46:34.429Z",
+  "rpc": "https://rpc-test.qday.info",
+  "chainId": 44005,
+  "block": 4636620,
+  "token": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "decimals": 6,
+  "configuredContract": null,
+  "contractStatus": "NOT DEPLOYED / NO CONFIG — no contract claim",
+  "snapshot": null
+}

@@ -1,0 +1,34 @@
+Compiling 2 files with Solc 0.8.30
+Solc 0.8.30 finished in 3.23s
+Compiler run successful!
+
+Ran 26 tests for test/PayeeLatch.t.sol:PayeeLatchTest
+[PASS] testActivationCannotRepeat() (gas: 644435)
+[PASS] testActivationOneSecondEarlyFails() (gas: 614187)
+[PASS] testActivationPermissionlessAtExactDeadlineClearsPending() (gas: 625823)
+[PASS] testActivationRejectsUnknownSupplier() (gas: 512546)
+[PASS] testActivationReplacementCannotReuseOldDeadline() (gas: 646821)
+[PASS] testActivationRequiresPending() (gas: 564009)
+[PASS] testActivationSupportsExplicitZeroDelay() (gas: 621905)
+[PASS] testCancelRotationClearsPendingWithoutChangingEpoch() (gas: 654763)
+[PASS] testCancelRotationOwnerOnly() (gas: 609534)
+[PASS] testCancelRotationRejectsUnknownSupplier() (gas: 512519)
+[PASS] testCancelRotationRequiresPending() (gas: 564574)
+[PASS] testConstructorPinsImmutableConfiguration() (gas: 496983)
+[PASS] testConstructorRejectsNonContractToken() (gas: 122398)
+[PASS] testConstructorRejectsZeroToken() (gas: 119248)
+[PASS] testRegistrationCannotOverwriteIdentity() (gas: 568209)
+[PASS] testRegistrationCapturesEpochOneAndEmits() (gas: 545539)
+[PASS] testRegistrationOwnerOnly() (gas: 511783)
+[PASS] testRegistrationRejectsZeroBeneficiary() (gas: 510547)
+[PASS] testRegistrationRejectsZeroId() (gas: 510246)
+[PASS] testScheduleOwnerOnly() (gas: 561126)
+[PASS] testScheduleRecordsDeadlineAndEmits() (gas: 594509)
+[PASS] testScheduleRejectsCurrentBeneficiary() (gas: 562983)
+[PASS] testScheduleRejectsMissingSupplier() (gas: 513258)
+[PASS] testScheduleRejectsTimestampTruncation() (gas: 563370)
+[PASS] testScheduleRejectsZeroBeneficiary() (gas: 562702)
+[PASS] testScheduleReplacementRestartsFullDelay() (gas: 623969)
+Suite result: ok. 26 passed; 0 failed; 0 skipped; finished in 2.50ms (5.15ms CPU time)
+
+Ran 1 test suite in 10.04ms (2.50ms CPU time): 26 tests passed, 0 failed, 0 skipped (26 total tests)

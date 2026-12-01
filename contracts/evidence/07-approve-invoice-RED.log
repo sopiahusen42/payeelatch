@@ -1,0 +1,38 @@
+Compiling 1 files with Solc 0.8.30
+Solc 0.8.30 finished in 3.92s
+Compiler run successful!
+
+Ran 11 tests for test/PayeeLatch.t.sol:PayeeLatchTest
+[FAIL: EvmError: Revert] testApprovalAfterActivationCapturesNewEpoch() (gas: 645692)
+[FAIL: EvmError: Revert] testApprovalCannotOverwriteExistingInvoice() (gas: 560806)
+[FAIL: call reverted as expected, but without data] testApprovalOwnerOnly() (gas: 562459)
+[FAIL: call reverted as expected, but without data] testApprovalRejectsExpiryAtNow() (gas: 561871)
+[FAIL: call reverted as expected, but without data] testApprovalRejectsPastExpiry() (gas: 561201)
+[FAIL: call reverted as expected, but without data] testApprovalRejectsUnknownSupplier() (gas: 512530)
+[FAIL: call reverted as expected, but without data] testApprovalRejectsZeroAmount() (gas: 561375)
+[FAIL: call reverted as expected, but without data] testApprovalRejectsZeroDocumentHash() (gas: 561322)
+[FAIL: call reverted as expected, but without data] testApprovalRejectsZeroId() (gas: 561554)
+[FAIL: EvmError: Revert] testApprovalSnapshotsExactGetterTupleAndEmits() (gas: 565139)
+[FAIL: EvmError: Revert] testApprovalWhileRotationPendingUsesCurrentNotPendingBeneficiary() (gas: 609617)
+Suite result: FAILED. 0 passed; 11 failed; 0 skipped; finished in 2.21ms (1.95ms CPU time)
+
+Ran 1 test suite in 14.96ms (2.21ms CPU time): 0 tests passed, 11 failed, 0 skipped (11 total tests)
+
+Failing tests:
+Encountered 11 failing tests in test/PayeeLatch.t.sol:PayeeLatchTest
+[FAIL: EvmError: Revert] testApprovalAfterActivationCapturesNewEpoch() (gas: 645692)
+[FAIL: EvmError: Revert] testApprovalCannotOverwriteExistingInvoice() (gas: 560806)
+[FAIL: call reverted as expected, but without data] testApprovalOwnerOnly() (gas: 562459)
+[FAIL: call reverted as expected, but without data] testApprovalRejectsExpiryAtNow() (gas: 561871)
+[FAIL: call reverted as expected, but without data] testApprovalRejectsPastExpiry() (gas: 561201)
+[FAIL: call reverted as expected, but without data] testApprovalRejectsUnknownSupplier() (gas: 512530)
+[FAIL: call reverted as expected, but without data] testApprovalRejectsZeroAmount() (gas: 561375)
+[FAIL: call reverted as expected, but without data] testApprovalRejectsZeroDocumentHash() (gas: 561322)
+[FAIL: call reverted as expected, but without data] testApprovalRejectsZeroId() (gas: 561554)
+[FAIL: EvmError: Revert] testApprovalSnapshotsExactGetterTupleAndEmits() (gas: 565139)
+[FAIL: EvmError: Revert] testApprovalWhileRotationPendingUsesCurrentNotPendingBeneficiary() (gas: 609617)
+
+Encountered a total of 11 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 11 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

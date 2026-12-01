@@ -1,0 +1,23 @@
+Compiling 2 files with Solc 0.8.30
+Solc 0.8.30 finished in 2.32s
+Compiler run successful!
+
+Ran 15 tests for test/PayeeLatch.t.sol:PayeeLatchTest
+[PASS] testConstructorPinsImmutableConfiguration() (gas: 391131)
+[PASS] testConstructorRejectsNonContractToken() (gas: 114799)
+[PASS] testConstructorRejectsZeroToken() (gas: 111825)
+[PASS] testRegistrationCannotOverwriteIdentity() (gas: 462311)
+[PASS] testRegistrationCapturesEpochOneAndEmits() (gas: 439540)
+[PASS] testRegistrationOwnerOnly() (gas: 405859)
+[PASS] testRegistrationRejectsZeroBeneficiary() (gas: 404843)
+[PASS] testRegistrationRejectsZeroId() (gas: 404498)
+[PASS] testScheduleOwnerOnly() (gas: 455158)
+[PASS] testScheduleRecordsDeadlineAndEmits() (gas: 488503)
+[PASS] testScheduleRejectsCurrentBeneficiary() (gas: 457003)
+[PASS] testScheduleRejectsMissingSupplier() (gas: 407368)
+[PASS] testScheduleRejectsTimestampTruncation() (gas: 457398)
+[PASS] testScheduleRejectsZeroBeneficiary() (gas: 456766)
+[PASS] testScheduleReplacementRestartsFullDelay() (gas: 517995)
+Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 1.93ms (3.50ms CPU time)
+
+Ran 1 test suite in 11.01ms (1.93ms CPU time): 15 tests passed, 0 failed, 0 skipped (15 total tests)

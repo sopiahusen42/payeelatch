@@ -1,0 +1,9 @@
+{
+  "mode": "read-only",
+  "chain_id": 44005,
+  "block": 4635202,
+  "gas_price_wei": 1000000000,
+  "token": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "token_decimals": 6,
+  "token_code_hash": "0x8ca3f6515f44e17a06beb2b30237e8437b0f4e49df2a82553b2531b5e7866ee8"
+}

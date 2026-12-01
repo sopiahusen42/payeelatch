@@ -1,0 +1,30 @@
+Compiling 1 files with Solc 0.8.30
+Solc 0.8.30 finished in 5.29s
+Compiler run successful!
+
+Ran 7 tests for test/PayeeLatch.t.sol:PayeeLatchTest
+[FAIL: EvmError: Revert] testSessionGrantExactTupleAndEmits() (gas: 732517)
+[FAIL: call reverted as expected, but without data] testSessionGrantOwnerOnly() (gas: 731714)
+[FAIL: call reverted as expected, but without data] testSessionGrantRejectsExpiryAtNow() (gas: 730018)
+[FAIL: call reverted as expected, but without data] testSessionGrantRejectsPastExpiry() (gas: 730976)
+[FAIL: call reverted as expected, but without data] testSessionGrantRejectsZeroCap() (gas: 729952)
+[FAIL: call reverted as expected, but without data] testSessionGrantRejectsZeroOperator() (gas: 730654)
+[FAIL: EvmError: Revert] testSessionReplacementIncrementsGeneration() (gas: 730270)
+Suite result: FAILED. 0 passed; 7 failed; 0 skipped; finished in 1.46ms (1.38ms CPU time)
+
+Ran 1 test suite in 19.25ms (1.46ms CPU time): 0 tests passed, 7 failed, 0 skipped (7 total tests)
+
+Failing tests:
+Encountered 7 failing tests in test/PayeeLatch.t.sol:PayeeLatchTest
+[FAIL: EvmError: Revert] testSessionGrantExactTupleAndEmits() (gas: 732517)
+[FAIL: call reverted as expected, but without data] testSessionGrantOwnerOnly() (gas: 731714)
+[FAIL: call reverted as expected, but without data] testSessionGrantRejectsExpiryAtNow() (gas: 730018)
+[FAIL: call reverted as expected, but without data] testSessionGrantRejectsPastExpiry() (gas: 730976)
+[FAIL: call reverted as expected, but without data] testSessionGrantRejectsZeroCap() (gas: 729952)
+[FAIL: call reverted as expected, but without data] testSessionGrantRejectsZeroOperator() (gas: 730654)
+[FAIL: EvmError: Revert] testSessionReplacementIncrementsGeneration() (gas: 730270)
+
+Encountered a total of 7 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 7 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger
