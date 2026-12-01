@@ -1,0 +1,16 @@
+.secrets/
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+script/fixtures/out/
+script/fixtures/cache/
+research/
+playwright-report/
+test-results/
