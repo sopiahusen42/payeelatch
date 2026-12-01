@@ -40,7 +40,13 @@ jobs:
           node-version: '22'
       - run: npm ci
         working-directory: web
-      - run: npx playwright install --with-deps chromium
+      - name: Install Playwright Chromium
+        env:
+          PLAYWRIGHT_HOST_PLATFORM_OVERRIDE: ubuntu24.04-x64
+        run: npx playwright install --with-deps chromium
         working-directory: web
-      - run: npm run test:all && npm run check
+      - name: Run browser and JavaScript tests
+        env:
+          PLAYWRIGHT_HOST_PLATFORM_OVERRIDE: ubuntu24.04-x64
+        run: npm run test:all && npm run check
         working-directory: web
